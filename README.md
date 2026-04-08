@@ -1,20 +1,71 @@
+# Arabic Gaming Platform - منصة الألعاب العربية
+
 <div align="center">
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+منصة ألعاب عربية تفاعلية متكاملة تجمع بين الترفيه والتحدي الذهني والاجتماعي.
 
-This contains everything you need to run your app locally.
+## 🎯 الألعاب المدعومة
 
-View your app in AI Studio: https://ai.studio/apps/20bf6d10-3cf8-4b91-85a6-3c3926520d53
+### ألعاب الورق العربية
+- الطرنيب (Tarneeb)
+- البلوت (Baloot/Hokm)
 
-## Run Locally
+### ألعاب الغموض والاجتماعية
+- مافيا (Mafia/Werewolf)
+- كود نيمز عربي (Codenames Arabic)
 
-**Prerequisites:**  Node.js
+### ألعاب الكلمات والذكاء اللغوي
+- حروف مع عزيز
+- كلمات متقاطعة
+- خمن الكلمة
 
+### ألعاب الذكاء والتدريب المعرفي
+- ألغاز منطقية
+- سودوكو
+- تمارين ذاكرة
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🚀 البدء السريع
+
+```bash
+# تثبيت التبعيات
+npm install
+
+# تشغيل التطوير
+npm run dev
+
+# بناء المشروع
+npm run build
+```
+
+## 📁 هيكل المشروع
+
+```
+/arabic-gaming-platform
+├── apps/
+│   ├── web/          # واجهة React + Vite
+│   └── api/          # Backend Express + Socket.io
+├── packages/
+│   ├── shared/       # أنواع وثوابت مشتركة
+│   ├── ui/           # مكونات الواجهة
+│   ├── game-engine/  # محرك الألعاب الأساسي
+│   └── games/        # منطق الألعاب الفردية
+│       ├── tarneeb/
+│       ├── baloot/
+│       ├── mafia/
+│       └── codenames/
+└── ...
+```
+
+## 🛠️ التقنيات المستخدمة
+
+- **Frontend**: React 19 + Vite + TypeScript + Tailwind CSS
+- **Backend**: Express + Socket.io
+- **Database**: PostgreSQL + Prisma ORM
+- **Real-time**: Socket.io
+- **State Management**: Zustand
+
+## 📝 الترخيص
+
+MIT

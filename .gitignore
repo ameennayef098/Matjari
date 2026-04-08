@@ -1,8 +1,37 @@
+```
+# Dependencies
 node_modules/
-build/
+.pnpm-store/
+.yarn/
+yarn.lock
+
+# Build outputs
 dist/
+build/
 coverage/
-.DS_Store
-*.log
-.env*
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+.next/
+.nuxt/
+
+# Environment variables
+.env.local
+.env.*
 !.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+```
