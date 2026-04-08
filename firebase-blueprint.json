@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform (store owner or customer)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "customer"] },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "storeName": { "type": "string" },
+        "storeImage": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["uid", "role", "name", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product in a store's inventory",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "name": { "type": "string" },
+        "color": { "type": "string" },
+        "condition": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "isOffer": { "type": "boolean" },
+        "discountPrice": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["storeId", "name", "quantity", "sellingPrice", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A chat thread between a customer and a store",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sender": { "type": "string", "enum": ["customer", "ai", "owner"] },
+              "text": { "type": "string" },
+              "timestamp": { "type": "number" }
+            }
+          }
+        },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["storeId", "customerId", "messages", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A reservation or out-of-stock request",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "provided", "will_be_provided"] },
+        "type": { "type": "string", "enum": ["reservation", "out_of_stock_request"] },
+        "requestCount": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["storeId", "customerId", "productName", "status", "type", "createdAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A recorded sale for profit calculation",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "totalSales": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "netProfit": { "type": "number" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["storeId", "totalSales", "totalCost", "netProfit", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Users collection"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products collection"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Inquiries collection"
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Reservations collection"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Notifications collection"
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Sales collection"
+    }
+  }
+}
